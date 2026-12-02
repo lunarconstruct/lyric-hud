@@ -1,0 +1,19 @@
+services:
+  lyric-hud:
+    container_name: lyric-hud
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "42069:42069"
+    volumes:
+      - ./server/credentials.json:/app/credentials.json:ro
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+
+networks:
+  proxy:
+    external: true
