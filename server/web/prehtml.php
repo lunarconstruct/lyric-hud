@@ -16,7 +16,7 @@
     ];
 
     // path to the settings file
-    $settingsPath = __DIR__ . '/web_settings.json';
+    $settingsPath = __DIR__ . '/config/web_settings.json';
     $settingsSaved = false;
 
     // default settings

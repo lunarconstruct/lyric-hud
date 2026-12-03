@@ -1,17 +1,28 @@
-import json
+import os
 import langdetect
 from lib.lyriq import Lyrics # used to fetch lyrics from the lrclib and parse them into a Lyrics object
 import requests # used to make HTTP requests to the navidrome api to get the current track and lyrics
 
 class NavidromeClient:
 
-    def __init__(self, credentials_path):
-        """ initializes the navidrome/subsonic client with the credentials file. """
-        with open(credentials_path, "r", encoding="utf-8") as f:
-            creds = json.load(f)
+    def __init__(self):
+        """Initialize the Navidrome/Subsonic client from environment variables."""
+        required_env = ("NAVIDROME_URL", "NAVIDROME_USER", "NAVIDROME_PASSWORD")
+        missing_env = [name for name in required_env if not os.environ.get(name)]
+        if missing_env:
+            raise ValueError(
+                f"Missing required environment variables: {', '.join(missing_env)}"
+            )
+
+        self.url = os.environ["NAVIDROME_URL"]
+        self.params = {
+            "u": os.environ["NAVIDROME_USER"],
+            "p": os.environ["NAVIDROME_PASSWORD"],
+            "c": os.environ.get("NAVIDROME_CLIENT", "lyric-hud"),
+            "v": os.environ.get("NAVIDROME_API_VERSION", "1.16.1"),
+            "f": "json",
+        }
         
-        self.url = creds["url"]
-        self.params = creds["params"]
         self.track = None
         self.track_id = None
         self.position_ms = 0

@@ -1,5 +1,4 @@
 ## default libraries?
-import os
 import time # used to sleep between polling the navidrome api for the current track and lyrics
 import requests # used to make HTTP requests to the navidrome api to get the current track and lyrics
 import traceback
@@ -14,9 +13,8 @@ import lang_func as lf # language functions, accessed with a "lf." prefix
 
 class LyricHUD:
     def __init__(self):
-        base_dir = os.path.dirname(__file__)
         self.display = TerminalDisplay()
-        self.nav = NavidromeClient(os.path.join(base_dir, "credentials.json"))
+        self.nav = NavidromeClient()
         self.web = WebUI()
 
         self.retry_interval = 1

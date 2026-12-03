@@ -4,15 +4,19 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      NAVIDROME_URL: ${NAVIDROME_URL}
+      NAVIDROME_USER: ${NAVIDROME_USER}
+      NAVIDROME_PASSWORD: ${NAVIDROME_PASSWORD}
+      NAVIDROME_CLIENT: ${NAVIDROME_CLIENT:-lyric-hud}
+      NAVIDROME_API_VERSION: ${NAVIDROME_API_VERSION:-1.16.1}
     ports:
       - "42069:42069"
     volumes:
-      - ./server/credentials.json:/app/credentials.json:ro
+      - ./config:/app/web/config
+      - ./cache:/app/lib/lyriq/cache
     networks:
       - proxy
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
 
 networks:
   proxy:

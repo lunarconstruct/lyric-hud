@@ -12,7 +12,7 @@ class WebUI:
     STATE_PATH = os.path.join(BASE_DIR, "web/web_state.json")
     DEFAULTS_PATH = os.path.join(BASE_DIR, "web/default_state.json")
     RECONNECT_PATH = os.path.join(BASE_DIR, "web/reconnect.request")
-    SETTINGS_PATH = os.path.join(BASE_DIR, "web/web_settings.json")
+    SETTINGS_PATH = os.path.join(BASE_DIR, "web/config/web_settings.json")
 
     def __init__(self):
         """ initialize web ui """

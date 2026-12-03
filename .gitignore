@@ -1,5 +1,6 @@
 credentials.py
 credentials.json
+.env
 .venv/
 __pycache__/
 web_state.json
