@@ -92,12 +92,12 @@
     }
 
     // connection/credentials info
-    $envUrl = getenv($NAVIDROME_URL);
+    $envUrl = getenv('NAVIDROME_URL');
     $envParams = [
-        "u" => getenv($NAVIDROME_USER),
-        "p" => getenv($NAVIDROME_PASSWORD),
-        "c" => getenv($NAVIDROME_CLIENT),
-        "v" => getenv($NAVIDROME_API_VERSION),
+        "u" => getenv('NAVIDROME_USER'),
+        "p" => getenv('NAVIDROME_PASSWORD'),
+        "c" => getenv('NAVIDROME_CLIENT'),
+        "v" => getenv('NAVIDROME_API_VERSION'),
         "f" => 'json'
     ];
     $connection = [
