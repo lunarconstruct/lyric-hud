@@ -92,21 +92,19 @@
     }
 
     // connection/credentials info
+    $envUrl = getenv($NAVIDROME_URL);
+    $envParams = [
+        "u" => getenv($NAVIDROME_USER),
+        "p" => getenv($NAVIDROME_PASSWORD),
+        "c" => getenv($NAVIDROME_CLIENT),
+        "v" => getenv($NAVIDROME_API_VERSION),
+        "f" => 'json'
+    ];
     $connection = [
         'status' => 'connecting...',
-        'server' => '',
-        'user' => '',
+        'url' => $envUrl,
+        'params' => $envParams,
     ];
-    // path to the credentials file
-    $credentialsPath = __DIR__ . '/../credentials.json';
-
-    // load the connection info if it exists
-    if (is_file($credentialsPath)) {
-        $savedConnection = json_decode(file_get_contents($credentialsPath), true);
-        if (is_array($savedConnection)) {
-            $connection = array_merge($connection, $savedConnection);
-        }
-    }
 
     function get_title(string $url){
         $str = file_get_contents($url);

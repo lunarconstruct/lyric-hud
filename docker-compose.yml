@@ -4,6 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    restart: unless-stopped
     environment:
       NAVIDROME_URL: ${NAVIDROME_URL}
       NAVIDROME_USER: ${NAVIDROME_USER}
